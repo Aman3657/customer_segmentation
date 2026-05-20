@@ -1,12 +1,11 @@
 import streamlit as st
 import pandas as pd
-import pickle
+import numpy as np
+import joblib
 
-with open('kmeans_model.pkl', 'rb') as f:
-    kmeans = pickle.load(f)
+kmeans=joblib.load("kmeans_model.pkl")
+scaler=joblib.load("scaler.pkl")
 
-with open('scaler_pkl', 'rb') as f:
-    scaler = pickle.load(f)
 st.title("Customer Segmentation")
 st.write("Enter Customer Details to predict the segment")
 age=st.number_input("Enter Age",min_value=18,max_value=100,value=35)
@@ -32,4 +31,3 @@ if st.button("Predict Segment"):
   input_scaled = scaler.transform(input_data)
   cluster=kmeans.predict(input_scaled)[0]
   st.success(f"Predicted Segment : Cluster {cluster}")
-
